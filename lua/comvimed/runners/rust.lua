@@ -2,7 +2,6 @@ local ui = require('comvimed.ui')
 local signs = require('comvimed.signs')
 local M = {}
 
-
 local function find_main()
   -- search for "fn main()" in current buffer, return line or nil
   local bufnr = vim.api.nvim_get_current_buf()
@@ -14,7 +13,6 @@ local function find_main()
   end
   return nil
 end
-
 
 function M.render_play_button()
   local lnum = find_main()
@@ -60,7 +58,6 @@ function M.run_test_at_cursor()
     test_name = fn_line:match('^%s*fn%s+(%w+)%s*%(')
   end
 
-
   if not test_name then
     -- fallback: try to search near cursor for fn <name>(
     for i = lnum - 5, lnum + 5 do
@@ -71,7 +68,6 @@ function M.run_test_at_cursor()
       end
     end
   end
-
 
   if test_name then
     ui.open_terminal_with('cargo test ' .. test_name .. ' -- --exact --show-output')

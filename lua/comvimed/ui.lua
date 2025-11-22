@@ -1,6 +1,5 @@
 local M = {}
 
-
 function M.open_terminal_with(cmd)
   -- Open a terminal below and run the command
   -- Uses a single command string (shell will parse it)

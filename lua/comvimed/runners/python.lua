@@ -1,7 +1,6 @@
 local ui = require('comvimed.ui')
 local M = {}
 
-
 function M.run()
   local fname = vim.fn.expand('%:t')
   ui.open_terminal_with('python ' .. fname)
