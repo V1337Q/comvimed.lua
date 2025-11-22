@@ -5,19 +5,14 @@ local cpp = require('comvimed.runners.cpp')
 local python = require('comvimed.runners.python')
 local go = require('comvimed.runners.go')
 
-
 local M = {}
 
-
 M.opts = {}
-
 
 function M.setup(opts)
   M.opts = vim.tbl_deep_extend('force', config_mod.defaults, opts or {})
 
-
   signs.define_signs()
-
 
   if M.opts.play_button then
     vim.api.nvim_create_autocmd('FileType', {
@@ -27,7 +22,6 @@ function M.setup(opts)
       end,
     })
   end
-
 
   if M.opts.keymaps then
     M.set_keymaps()
@@ -76,6 +70,5 @@ M.run_rust_test = rust.run_test_at_cursor
 M.run_cpp = cpp.run
 M.run_python = python.run
 M.run_go = go.run
-
 
 return M
