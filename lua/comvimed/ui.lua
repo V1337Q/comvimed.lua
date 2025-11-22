@@ -11,6 +11,7 @@ function M.open_terminal_with(cmd)
   vim.cmd('terminal ' .. cmd)
   -- enter terminal mode automatically
   -- (leave the user in terminal; user can <C-\><C-n> to get back)
+  -- (or go to insert mode with 'i' and then <C-d> or <C-c>)
 end
 
 return M
