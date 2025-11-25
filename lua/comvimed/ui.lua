@@ -1,6 +1,5 @@
 local M = {}
 
-
 function M.open_terminal_with(cmd)
   -- Open a terminal below and run the command
   -- Uses a single command string (shell will parse it)
@@ -11,7 +10,7 @@ function M.open_terminal_with(cmd)
   vim.cmd('resize 12')
   vim.cmd('terminal ' .. cmd)
   -- enter terminal mode automatically
-  -- (leave the user in terminal; user can <C-\><C-n> to get back)
+  -- (leave the user in terminal; user can <C-\><C-n> or 'i' and then <C-c> to get back)
 end
 
 return M
