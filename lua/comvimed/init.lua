@@ -31,10 +31,26 @@ end
 function M.set_keymaps()
   local km = M.opts.mappings
   local opts = { noremap = true, silent = true }
-  vim.keymap.set('n', km.run_main, function() rust.run() end, opts)
+
+  vim.keymap.set('n', km.run_main, function()
+    local ft = vim.bo.filetype
+    if ft == 'rust' then
+      rust.run()
+    elseif ft == 'cpp' or ft == 'c++' then
+      cpp.run()
+    elseif ft == 'python' then
+      python.run()
+    elseif ft == 'go' then
+      go.run()
+    else
+      vim.notify('Action not available yet for filetype: ' .. ft, vim.log.levels.INFO)
+    end
+  end, opts)
+
   vim.keymap.set('n', km.find_fn, function() rust.render_play_button() end, opts)
   vim.keymap.set('n', km.run_test, function() rust.run_test_at_cursor() end, opts)
   vim.keymap.set('n', km.open_term, function() vim.cmd('belowright terminal') end, opts)
+
   vim.keymap.set('n', km.run_any, function()
     local ft = vim.bo.filetype
     if ft == 'rust' then
@@ -49,6 +65,7 @@ function M.set_keymaps()
       vim.notify('Action not available yet for filetype: ' .. ft, vim.log.levels.INFO)
     end
   end, opts)
+
   vim.keymap.set('n', km.unit_tests, function()
     local ft = vim.bo.filetype
     if ft == 'rust' then
@@ -65,6 +82,7 @@ function M.set_keymaps()
   end, opts)
 end
 
+-- expose some runner functions
 M.run_rust = rust.run
 M.run_rust_test = rust.run_test_at_cursor
 M.run_cpp = cpp.run

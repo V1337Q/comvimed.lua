@@ -2,6 +2,7 @@ local M = {}
 
 
 function M.define_signs()
+  -- nice play icon, uses a patched font to show correctly
   pcall(vim.fn.sign_define, 'ComvimedPlay', { text = '', texthl = 'Comment' })
 end
 

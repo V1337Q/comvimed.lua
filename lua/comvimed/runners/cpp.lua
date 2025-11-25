@@ -1,6 +1,7 @@
 local ui = require('comvimed.ui')
 local M = {}
 
+
 function M.run()
   local fname = vim.fn.expand('%:t')
   local base = vim.fn.expand('%:t:r')
@@ -8,7 +9,8 @@ function M.run()
 end
 
 function M.unit_tests()
-  vim.notify('C unit test runner invoked', vim.log.levels.INFO)
+  -- placeholder: user can adapt
+  vim.notify('C unit test runner invoked (adapt as needed)', vim.log.levels.INFO)
 end
 
 return M

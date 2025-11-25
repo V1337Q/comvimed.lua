@@ -1,5 +1,6 @@
 local M = {}
 
+
 M.defaults = {
   play_button = true,
   keymaps = true,
@@ -9,8 +10,9 @@ M.defaults = {
     run_test = '<leader>t',
     open_term = '<leader>h',
     run_any = '<leader>x',
-    unit_tests = '<leader>u',
+    unit_tests = '<leader>e',
   },
 }
+
 
 return M

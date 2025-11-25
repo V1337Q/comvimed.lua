@@ -1,5 +1,6 @@
 local M = {}
 
+
 function M.open_terminal_with(cmd)
   -- Open a terminal below and run the command
   -- Uses a single command string (shell will parse it)
@@ -11,7 +12,6 @@ function M.open_terminal_with(cmd)
   vim.cmd('terminal ' .. cmd)
   -- enter terminal mode automatically
   -- (leave the user in terminal; user can <C-\><C-n> to get back)
-  -- (or go to insert mode with 'i' and then <C-d> or <C-c>)
 end
 
 return M
