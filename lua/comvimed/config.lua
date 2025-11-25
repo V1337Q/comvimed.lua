@@ -1,6 +1,5 @@
 local M = {}
 
-
 M.defaults = {
   play_button = true,
   keymaps = true,
@@ -13,6 +12,5 @@ M.defaults = {
     unit_tests = '<leader>e',
   },
 }
-
 
 return M
